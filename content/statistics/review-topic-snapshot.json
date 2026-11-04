@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "review-topic-snapshot",
   "visibility": "public",
-  "updatedAt": "2026-10-29T00:31:49Z",
+  "updatedAt": "2026-11-04T10:55:06Z",
   "title": {
     "ko": "공개 리뷰의 논문·주제 연결",
     "en": "Papers and topic links across public reviews"
   },
   "summary": {
-    "ko": "공개 리뷰 25편을 고유 논문 15개로 묶어 대표 주제 분포와 공통 주제를 집계합니다.",
-    "en": "25 public reviews grouped into 15 unique papers, with primary-topic counts and shared-topic links."
+    "ko": "공개 리뷰 30편을 고유 논문 16개로 묶어 대표 주제 분포와 공통 주제를 집계합니다.",
+    "en": "30 public reviews grouped into 16 unique papers, with primary-topic counts and shared-topic links."
   },
   "notes": {
     "ko": "공개·발행 시각 조건을 통과한 리뷰만 포함합니다. 한영 번역은 같은 리뷰로, 같은 arXiv ID(버전 제외)·DOI·원문 URL의 연재는 같은 논문으로 묶습니다. 대표 리뷰는 [1/N] 등 가장 앞선 편이며 동순위는 키 순입니다. 막대는 대표 리뷰의 첫 주제별 고유 논문 수, 관계선 가중치는 각 논문의 공개 연재 전체 주제 합집합 사이의 교집합 크기입니다. 선이 없는 논문도 포함합니다. 이 집계는 블로그에 등록한 주제의 연결이며 인용·인과 관계나 연구 분야 전체의 분포를 뜻하지 않습니다.",
@@ -29,6 +29,11 @@
     "lejepa-overview",
     "lejepa-technical",
     "looped-models-fixed-points",
+    "platonic-jepa-applications",
+    "platonic-jepa-conditions",
+    "platonic-jepa-experiments",
+    "platonic-jepa-scaling",
+    "platonic-jepa-views",
     "realtimewam-one-step-asynchronous",
     "repr-latent-tokenization",
     "repr-latent-tokenization-technical",
@@ -180,6 +185,61 @@
       "label": {
         "ko": "끝점으로 반복 경로를 대신할 수 있을까: Looped Models와 고정점의 효율",
         "en": "Can an endpoint replace the recurrent path? Efficiency at fixed points in looped models"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/platonic-jepa-applications/",
+      "label": {
+        "ko": "[5/5] Platonic: 정렬에서 응용으로",
+        "en": "[5/5] Platonic: 정렬에서 응용으로"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/platonic-jepa-conditions/",
+      "label": {
+        "ko": "[1/5] Platonic: 표현 일치의 조건",
+        "en": "[1/5] Platonic: 표현 일치의 조건"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/platonic-jepa-experiments/",
+      "label": {
+        "ko": "[3/5] Platonic: 다음 토큰과 통제 실험",
+        "en": "[3/5] Platonic: 다음 토큰과 통제 실험"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/platonic-jepa-scaling/",
+      "label": {
+        "ko": "[4/5] Platonic: 규모와 표본 효율",
+        "en": "[4/5] Platonic: 규모와 표본 효율"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/platonic-jepa-views/",
+      "label": {
+        "ko": "[2/5] Platonic: 좋은 관측 쌍의 원리",
+        "en": "[2/5] Platonic: 좋은 관측 쌍의 원리"
       },
       "location": {
         "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
@@ -353,6 +413,13 @@
         },
         {
           "label": {
+            "ko": "self-supervised learning",
+            "en": "self-supervised learning"
+          },
+          "value": 2
+        },
+        {
+          "label": {
             "ko": "world action model",
             "en": "world action model"
           },
@@ -383,13 +450,6 @@
           "label": {
             "ko": "robot learning",
             "en": "robot learning"
-          },
-          "value": 1
-        },
-        {
-          "label": {
-            "ko": "self-supervised learning",
-            "en": "self-supervised learning"
           },
           "value": 1
         },
@@ -538,6 +598,14 @@
           }
         },
         {
+          "id": "paper-7624d78174b4ebc5",
+          "paperSlug": "platonic-jepa-conditions",
+          "label": {
+            "ko": "Platonic",
+            "en": "Platonic"
+          }
+        },
+        {
           "id": "paper-4b350aa2264060c3",
           "paperSlug": "dust-activation-search",
           "label": {
@@ -598,6 +666,11 @@
           "weight": 1
         },
         {
+          "source": "paper-e2c5835a26dabc32",
+          "target": "paper-7624d78174b4ebc5",
+          "weight": 3
+        },
+        {
           "source": "paper-a9af6855b2b19bb2",
           "target": "paper-4b350aa2264060c3",
           "weight": 5
@@ -628,6 +701,11 @@
           "weight": 1
         },
         {
+          "source": "paper-91190968040b019b",
+          "target": "paper-7624d78174b4ebc5",
+          "weight": 1
+        },
+        {
           "source": "paper-fbfedc0295010a9a",
           "target": "paper-987b7c4061c26fdd",
           "weight": 1
@@ -635,6 +713,16 @@
         {
           "source": "paper-c044b79ba7ee6aa7",
           "target": "paper-febb5f4c118822ad",
+          "weight": 1
+        },
+        {
+          "source": "paper-c044b79ba7ee6aa7",
+          "target": "paper-7624d78174b4ebc5",
+          "weight": 1
+        },
+        {
+          "source": "paper-febb5f4c118822ad",
+          "target": "paper-7624d78174b4ebc5",
           "weight": 1
         }
       ]
