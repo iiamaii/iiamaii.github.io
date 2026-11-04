@@ -3,7 +3,7 @@ title: '[3/5] Platonic: 다음 토큰과 통제 실험'
 description: 다음 토큰 목적식의 분해와 식별 가능성을 살펴보고, 관측 쌍을 바꾸는 통제 실험과 절제 결과를 분석한다.
 date: '2026-11-04'
 publishedAt: '2026-11-04T20:22:00+09:00'
-updatedAt: '2026-11-04T20:22:00+09:00'
+updatedAt: '2026-11-04T20:26:56+09:00'
 topics:
 - self-supervised learning
 - representation learning
@@ -65,7 +65,7 @@ $$
 
 ### 두 번째 부분: 온도가 낮아지면 분류 마진이 남는다
 
-$ a_v=\langle h,w_v\rangle$, 온도를 $t>0$라 하면
+$a_v=\langle h,w_v\rangle$, 온도를 $t>0$라 하면
 
 $$
 \max_v a_v
