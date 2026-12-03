@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "review-topic-snapshot",
   "visibility": "public",
-  "updatedAt": "2026-11-04T10:55:06Z",
+  "updatedAt": "2026-12-03T22:12:31Z",
   "title": {
     "ko": "공개 리뷰의 논문·주제 연결",
     "en": "Papers and topic links across public reviews"
   },
   "summary": {
-    "ko": "공개 리뷰 30편을 고유 논문 16개로 묶어 대표 주제 분포와 공통 주제를 집계합니다.",
-    "en": "30 public reviews grouped into 16 unique papers, with primary-topic counts and shared-topic links."
+    "ko": "공개 리뷰 34편을 고유 논문 17개로 묶어 대표 주제 분포와 공통 주제를 집계합니다.",
+    "en": "34 public reviews grouped into 17 unique papers, with primary-topic counts and shared-topic links."
   },
   "notes": {
     "ko": "공개·발행 시각 조건을 통과한 리뷰만 포함합니다. 한영 번역은 같은 리뷰로, 같은 arXiv ID(버전 제외)·DOI·원문 URL의 연재는 같은 논문으로 묶습니다. 대표 리뷰는 [1/N] 등 가장 앞선 편이며 동순위는 키 순입니다. 막대는 대표 리뷰의 첫 주제별 고유 논문 수, 관계선 가중치는 각 논문의 공개 연재 전체 주제 합집합 사이의 교집합 크기입니다. 선이 없는 논문도 포함합니다. 이 집계는 블로그에 등록한 주제의 연결이며 인용·인과 관계나 연구 분야 전체의 분포를 뜻하지 않습니다.",
@@ -29,6 +29,10 @@
     "lejepa-overview",
     "lejepa-technical",
     "looped-models-fixed-points",
+    "memrsi-evolution",
+    "memrsi-learning",
+    "memrsi-memory",
+    "memrsi-quality",
     "platonic-jepa-applications",
     "platonic-jepa-conditions",
     "platonic-jepa-experiments",
@@ -185,6 +189,50 @@
       "label": {
         "ko": "끝점으로 반복 경로를 대신할 수 있을까: Looped Models와 고정점의 효율",
         "en": "Can an endpoint replace the recurrent path? Efficiency at fixed points in looped models"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/memrsi-evolution/",
+      "label": {
+        "ko": "[4/4] MemRSI: 전이와 진화의 검증",
+        "en": "[4/4] MemRSI: Transfer and Evolution"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/memrsi-learning/",
+      "label": {
+        "ko": "[2/4] MemRSI: 학습과 자기 개선",
+        "en": "[2/4] MemRSI: Learning to Improve"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/memrsi-memory/",
+      "label": {
+        "ko": "[1/4] MemRSI: 기억과 학습 환경",
+        "en": "[1/4] MemRSI: Memory and the Training Environment"
+      },
+      "location": {
+        "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
+        "en": "Public review metadata · paperUrl / topics / series order"
+      }
+    },
+    {
+      "url": "https://iiamaii.github.io/reviews/memrsi-quality/",
+      "label": {
+        "ko": "[3/4] MemRSI: 기억 품질과 실패",
+        "en": "[3/4] MemRSI: Memory Quality and Failures"
       },
       "location": {
         "ko": "공개 리뷰 메타데이터 · paperUrl / topics / 연재 순서",
@@ -466,6 +514,13 @@
             "en": "Generative Models"
           },
           "value": 1
+        },
+        {
+          "label": {
+            "ko": "에이전트 기억",
+            "en": "Agent Memory"
+          },
+          "value": 1
         }
       ]
     },
@@ -603,6 +658,14 @@
           "label": {
             "ko": "Platonic",
             "en": "Platonic"
+          }
+        },
+        {
+          "id": "paper-dfec2a942e0f2285",
+          "paperSlug": "memrsi-memory",
+          "label": {
+            "ko": "MemRSI",
+            "en": "MemRSI"
           }
         },
         {
