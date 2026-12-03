@@ -3,7 +3,7 @@ title: '[1/4] MemRSI: Memory and the Training Environment'
 description: How source links, memory layers, and validated writes give the manager evidence for improving its training procedure.
 date: '2026-12-04'
 publishedAt: '2026-12-04T07:23:33+09:00'
-updatedAt: '2026-12-04T07:23:33+09:00'
+updatedAt: '2026-12-04T07:31:55+09:00'
 topics:
 - 에이전트 기억
 - 강화학습
@@ -38,8 +38,8 @@ authors:
 - Lizhu Zhang
 year: '2026'
 paperUrl: https://arxiv.org/abs/2611.36706v1
-thumbnail: /assets/topics/topic-02.svg
-thumbnailAlt: Abstract graph with linked nodes.
+thumbnail: /assets/memrsi/figure-1.webp
+thumbnailAlt: Paper Figure 1 compares fixed training with recursive policy and harness updates.
 topicNames:
   에이전트 기억: Agent Memory
   강화학습: Reinforcement Learning
@@ -58,6 +58,8 @@ Imagine asking a personal assistant about a plant you photographed months ago. Y
 A transcript preserves the observations and leaves the current state implicit. A running summary makes the present easier to read, but overwriting it can lose the evidence for how the present came about. MemRSI gives a large language model (LLM) the job of editing a persistent Memory Bank. The **policy** is its rule for deciding what to write, revise, or remove. Reinforcement learning (RL) uses the quality of later answers to improve that rule.
 
 The paper calls the surrounding procedure the **harness**. It governs how the model sees and edits memory, what outcomes are measured, and how feedback changes the policy. In recursive self-improvement (RSI), the current manager uses its own failure traces to propose a harness revision. A manager that improves under the revised procedure can then propose the next change. [Paper §1, pp. 2–3](https://arxiv.org/pdf/2611.36706v1#page=2)
+
+[![A fixed harness updates only the policy, while MemRSI can retain a revised policy and harness together](/assets/memrsi/figure-1.webp)](/assets/memrsi/figure-1.webp)
 
 *Figure 1. Read the two training loops from left to right. The fixed harness keeps its memory fields, reward, and rollout unit. The MemRSI loop adds diagnosis, a proposed revision, further learning, and validation before retaining a new pair. The curves illustrate the design.* [View Figure 1 in the paper (p. 1)](https://arxiv.org/pdf/2611.36706v1#page=1)
 
@@ -92,6 +94,8 @@ $$
 $\mathcal S_t$ holds the currently valid state. $\mathcal H_t$ holds dated events and their order. $\mathcal R_t$ contains individual facts, instructions, and visual observations as separately usable records. The calligraphic $\mathcal H_t$ denotes the history layer, while plain $H$ denotes the harness. [Paper Eq. (1), p. 4](https://arxiv.org/pdf/2611.36706v1#page=4)
 
 Take a user who lived in city A and then moved to city B. The state holds the current city, the history holds the move, and a record links the relevant message to its source. A correction follows a different rule because it replaces a claim that was wrong at the time it was made. Appendix E ties these distinctions to the overview, episode, and atomic memory fields. [Appendix E, pp. 27–28](https://arxiv.org/pdf/2611.36706v1#page=27)
+
+[![Sessions become validated transactions that update the three memory layers and produce rewards](/assets/memrsi/figure-2.webp)](/assets/memrsi/figure-2.webp)
 
 *Figure 2. Follow an observation from the session on the left to the operations and layers in the middle. The right side separates answer quality, visual record quality, and format checks.* [View Figure 2 in the paper (p. 5)](https://arxiv.org/pdf/2611.36706v1#page=5)
 
@@ -135,6 +139,8 @@ A bank entry can point to original dialogue turns and images. The answer prompt 
 
 The environment retains which records the answer agent saw, the operations that made those records, and earlier versions. A failure can then be followed backward. Was the evidence dropped during writing, overwritten later, missed by retrieval, or misread by the answer agent? Deterministic replay also makes it possible to remove a suspected write and re-execute the remaining operations. [Paper §3.1](https://arxiv.org/pdf/2611.36706v1#page=5)
 
+[![Memory writing and answering above a loop of tracing, diagnosis, revision, training, and validation](/assets/memrsi/figure-3.webp)](/assets/memrsi/figure-3.webp)
+
 *Figure 3. Panel A shows evidence flowing from the sessions to the bank and into an answer. Panel B sends the evidence and outcome back to training. Its revision step can propose changes to memory, learning signals, or optimization settings.* [View Figure 3 in the paper (p. 6)](https://arxiv.org/pdf/2611.36706v1#page=6)
 
 ## Review interpretation and open questions
@@ -144,5 +150,5 @@ The environment retains which records the answer agent saw, the operations that 
 ## Sources and reading scope
 
 - The review covers §§1–3.1 and the relevant portions of Appendices A.2 and E of [MemRSI v1](https://arxiv.org/abs/2611.36706v1), first public on November 26, 2026 and reviewed on December 3, 2026.
-- The paper figures are linked at their corresponding discussions.
+- Figures 1–3 are displayed from the [authors’ project page](https://litong-liu.github.io/MemRSI/). Each caption links to the [paper](https://arxiv.org/pdf/2611.36706v1).
 - The reported neural training runs were not independently reproduced.

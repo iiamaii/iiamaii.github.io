@@ -3,7 +3,7 @@ title: '[3/4] MemRSI: Memory Quality and Failures'
 description: What the controlled comparisons, storage analysis, and evidence-recovery cases show about the bank.
 date: '2026-12-04'
 publishedAt: '2026-12-04T07:23:31+09:00'
-updatedAt: '2026-12-04T07:23:31+09:00'
+updatedAt: '2026-12-04T07:31:53+09:00'
 topics:
 - 에이전트 기억
 - 강화학습
@@ -38,8 +38,8 @@ authors:
 - Lizhu Zhang
 year: '2026'
 paperUrl: https://arxiv.org/abs/2611.36706v1
-thumbnail: /assets/topics/topic-02.svg
-thumbnailAlt: Abstract graph with linked nodes.
+thumbnail: /assets/memrsi/figure-1.webp
+thumbnailAlt: Paper Figure 1 compares fixed training with recursive policy and harness updates.
 topicNames:
   에이전트 기억: Agent Memory
   강화학습: Reinforcement Learning
@@ -163,11 +163,15 @@ The structured environment adds 5.60 points over free-form notes. SC-GRPO adds 2
 
 ### Write quality and source links
 
+[![Output completeness, duplicate-free transactions, and source rounds linked per record](/assets/memrsi/figure-8.webp)](/assets/memrsi/figure-8.webp)
+
 *Figure 8. Panel (a) pools 359 session transactions. Complete outputs rise from 95.8% to 98.1%, and duplicate-free outputs rise from 92.8% to 94.4%. Panel (b) shows 60%, 24%, and 136% more source rounds per record on Mem-Gallery, MemEye, and LoCoMo. The writer was trained on Mem-Gallery.* [View Figure 8 in the paper (p. 20)](https://arxiv.org/pdf/2611.36706v1#page=20)
 
 The extra source links and better answers occur together. The structure-search failures in part 4 show why the number of links alone makes a poor goal. [Appendix B.1](https://arxiv.org/pdf/2611.36706v1#page=20)
 
 ### Evidence age and storage size
+
+[![Judge scores by evidence age and token reduction relative to UniversalRAG](/assets/memrsi/figure-9.webp)](/assets/memrsi/figure-9.webp)
 
 *Figure 9. Panels (a)–(c) show question-group means and standard errors by age of the last supporting clue. Panel (d) reports median per-history token reduction, with counts of smaller banks in parentheses. Panel (e) sets UniversalRAG's score to 100%. The bins group different questions after inference.* [View Figure 9 in the paper (p. 21)](https://arxiv.org/pdf/2611.36706v1#page=21)
 
@@ -185,11 +189,15 @@ The bank is smaller in 12 of 14 histories, with a median reduction of 48.4%. The
 
 ### A screen name recovers the missing evidence
 
+[![A blood glucose dashboard comparison requires recovering two screens from different sessions](/assets/memrsi/figure-12.webp)](/assets/memrsi/figure-12.webp)
+
 *Figure 12. The upper example shows three screens from session 6 and a follow-up five sessions later. The lower rows show the write, the retrieved evidence, and the answer. The initial policy $E_0$ fails on all four permutations of the options. The evolved policy succeeds on all four.* [View Figure 12 in the paper (p. 24)](https://arxiv.org/pdf/2611.36706v1#page=24)
 
 With the same environment, retriever, and reader, $E_0$ describes the relevant screenshot generically. The evolved writer preserves its name, allowing the question and its options to bring back both screens. This MemEye example comes from outside the writer's training source. [Appendix C, pp. 23–24](https://arxiv.org/pdf/2611.36706v1#page=23)
 
 ### A visual record preserves the program itself
+
+[![Visual links recover the four plotting programs needed to identify a missing logarithmic plot](/assets/memrsi/figure-13.webp)](/assets/memrsi/figure-13.webp)
 
 *Figure 13. Four program images and only three of their plots were shared. The question shows the unseen logarithmic plot. The initial policy recovers the three plots and zero programs. The evolved policy recovers all four programs.* [View Figure 13 in the paper (p. 25)](https://arxiv.org/pdf/2611.36706v1#page=25)
 
@@ -197,11 +205,15 @@ The initial policy stored the programs as text facts with no associated image. I
 
 ### A separate record for each photo
 
+[![Per-photo records improve questions about counts, matching descriptions, and identifying birds](/assets/memrsi/figure-14.webp)](/assets/memrsi/figure-14.webp)
+
 *Figure 14. One session contains 17 photos. The figure shows the notes and the resulting answers about photo counts, described images, and species. On the 21 questions, scores at or above 0.5 rise from 15 to 21.* [View Figure 14 in the paper (p. 26)](https://arxiv.org/pdf/2611.36706v1#page=26)
 
 One summary preserves the kinds of flowers and birds but drops details needed to recover and count individual photos. Records for each photo preserve those details. The six failed prompts in the initial policy include variants that show previously unseen photos of a species, so the six prompts cover fewer than six distinct question types. [Appendix C, p. 26](https://arxiv.org/pdf/2611.36706v1#page=26)
 
 ## D. Error Analysis
+
+[![Errors below the judge threshold split by missing evidence, visual choices, temporal reasoning, and other causes](/assets/memrsi/figure-15.webp)](/assets/memrsi/figure-15.webp)
 
 *Figure 15. One category is assigned to each answer below 0.5. Error counts fall from 46 to 31 on Mem-Gallery, 353 to 298 on MemEye, and 277 to 227 on LoCoMo. A missing clue in the retrieved provenance means the annotated turn was not recovered. A missing clue annotation means the question has no such label.* [View Figure 15 in the paper (p. 27)](https://arxiv.org/pdf/2611.36706v1#page=27)
 
@@ -214,5 +226,5 @@ The Mem-Gallery decline of 15 errors is about 32.6% relative to Env under this t
 ## Sources and reading scope
 
 - This part covers §§4.1–4.2, Tables 1, 2, and 4, and relevant portions of Appendices A–D of [MemRSI v1](https://arxiv.org/abs/2611.36706v1), first public on November 26, 2026 and reviewed on December 3, 2026.
-- The paper figures are linked at their corresponding discussions.
+- Body figures are attributed excerpts from Liu et al., MemRSI v1, sized for display as WebP. Links beside the captions open the corresponding pages in the paper.
 - The arithmetic uses reported scores. The training and judge runs were not independently reproduced.

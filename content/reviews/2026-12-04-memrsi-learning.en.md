@@ -3,7 +3,7 @@ title: '[2/4] MemRSI: Learning to Improve'
 description: How shared-state comparisons, token-level objectives, and operation credit shape the writer and its harness.
 date: '2026-12-04'
 publishedAt: '2026-12-04T07:23:32+09:00'
-updatedAt: '2026-12-04T07:23:32+09:00'
+updatedAt: '2026-12-04T07:31:54+09:00'
 topics:
 - 에이전트 기억
 - 강화학습
@@ -38,8 +38,8 @@ authors:
 - Lizhu Zhang
 year: '2026'
 paperUrl: https://arxiv.org/abs/2611.36706v1
-thumbnail: /assets/topics/topic-02.svg
-thumbnailAlt: Abstract graph with linked nodes.
+thumbnail: /assets/memrsi/figure-1.webp
+thumbnailAlt: Paper Figure 1 compares fixed training with recursive policy and harness updates.
 topicNames:
   에이전트 기억: Agent Memory
   강화학습: Reinforcement Learning
@@ -295,5 +295,5 @@ $$
 
 - This part covers §§3.2–3.3, Algorithm 1, Eqs. (4)–(11), and relevant passages of Appendices A.3–A.4 and E of [MemRSI v1](https://arxiv.org/abs/2611.36706v1), first public on November 26, 2026 and reviewed on December 3, 2026.
 - The section on token updates uses [DeepSeekMath §4.1](https://arxiv.org/html/2402.03300v3#S4.SS1) and the discussion of shared states uses [Memory-R2 §3.3](https://arxiv.org/html/2605.21768v1#S3.SS3).
-- [Paper Figure 1](https://arxiv.org/pdf/2611.36706v1#page=1) illustrates the fixed and evolving harnesses.
+- The cover is paper Figure 1 from the [authors’ project page](https://litong-liu.github.io/MemRSI/). [Original Figure 1](https://arxiv.org/pdf/2611.36706v1#page=1).
 - The neural training and harness search were not independently reproduced.

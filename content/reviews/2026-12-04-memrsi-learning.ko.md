@@ -3,7 +3,7 @@ title: '[2/4] MemRSI: 학습과 자기 개선'
 description: 공유 상태 후보 비교부터 보상·토큰 업데이트·수정안 채택·연산별 기여 배분까지 수식과 예제로 연결한다.
 date: '2026-12-04'
 publishedAt: '2026-12-04T07:23:32+09:00'
-updatedAt: '2026-12-04T07:23:32+09:00'
+updatedAt: '2026-12-04T07:31:54+09:00'
 topics:
 - 에이전트 기억
 - 강화학습
@@ -38,8 +38,8 @@ authors:
 - Lizhu Zhang
 year: '2026'
 paperUrl: https://arxiv.org/abs/2611.36706v1
-thumbnail: /assets/topics/topic-02.svg
-thumbnailAlt: 연결된 노드를 그린 추상 그래프
+thumbnail: /assets/memrsi/figure-1.webp
+thumbnailAlt: 고정 학습과 정책·하니스의 재귀적 갱신을 비교한 논문 그림 1
 ---
 
 MemRSI의 학습은 같은 과거 기억에서 여러 쓰기 후보를 비교한 뒤, 현재 정책의 실패에 맞춰 보상과 업데이트 절차를 다시 설계하는 두 단계로 이루어진다. Mem-Gallery의 9B 관리자 실험에서 고정 절차 학습의 85.62점은 네 번의 채택된 수정을 거쳐 88.03점이 됐다. **리뷰 해석.** 핵심은 점수의 증가만이 아니라, 어느 기억 연산이 미래 답변에 기여했는지 더 세밀하게 가르치는 방향으로 수정이 진행됐다는 데 있다. [원문 §3.2–3.3, 표 7](https://arxiv.org/pdf/2611.36706v1#page=23)
@@ -328,5 +328,5 @@ $$
 
 - [MemRSI, arXiv:2611.36706v1](https://arxiv.org/abs/2611.36706v1), 최초 공개 2026-11-26, 검토일 2026-12-03. §3.2–3.3·알고리즘 1·부록 A.3–A.4·E의 해당 부분과 수식 (4)–(11)을 다룬다.
 - 배경 원전은 [DeepSeekMath §4.1](https://arxiv.org/html/2402.03300v3#S4.SS1), [Memory-R2 §3.3](https://arxiv.org/html/2605.21768v1#S3.SS3)을 참고한다. 원문에 없는 목적식 전개와 수치 예제는 리뷰 보충이다.
-- 고정 하니스와 수정 하니스의 비교는 [원문 그림 1](https://arxiv.org/pdf/2611.36706v1#page=1)에 있다.
+- 썸네일은 [저자 프로젝트 페이지](https://litong-liu.github.io/MemRSI/)에서 제공하는 원문 그림 1이다. [논문 1쪽](https://arxiv.org/pdf/2611.36706v1#page=1).
 - 신경망 학습 재현이나 형식적 증명 인증은 수행하지 않았다.

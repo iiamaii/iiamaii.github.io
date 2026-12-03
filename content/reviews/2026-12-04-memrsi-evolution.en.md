@@ -3,7 +3,7 @@ title: '[4/4] MemRSI: Transfer and Evolution'
 description: How the learned writer transfers and what the controls establish about recursive revisions.
 date: '2026-12-04'
 publishedAt: '2026-12-04T07:23:30+09:00'
-updatedAt: '2026-12-04T07:23:30+09:00'
+updatedAt: '2026-12-04T07:31:52+09:00'
 topics:
 - 에이전트 기억
 - 강화학습
@@ -38,8 +38,8 @@ authors:
 - Lizhu Zhang
 year: '2026'
 paperUrl: https://arxiv.org/abs/2611.36706v1
-thumbnail: /assets/topics/topic-02.svg
-thumbnailAlt: Abstract graph with linked nodes.
+thumbnail: /assets/memrsi/figure-1.webp
+thumbnailAlt: Paper Figure 1 compares fixed training with recursive policy and harness updates.
 topicNames:
   에이전트 기억: Agent Memory
   강화학습: Reinforcement Learning
@@ -74,6 +74,8 @@ PersonaMem uses normalized exact match (EM) for multiple-choice questions (MCQ).
 
 *Table 3. The two leading PersonaMem entries tie. [Paper Table 3, p. 11](https://arxiv.org/pdf/2611.36706v1#page=11)*
 
+[![Point differences against Env on the training source and seven unseen settings](/assets/memrsi/figure-10.webp)](/assets/memrsi/figure-10.webp)
+
 *Figure 10. Blue marks the source and green marks the unseen settings. Enterprise gains 11.3 judge points, MemLens 10.4 judge points, and PersonaMem 11.1 points of exact match.* [View Figure 10 in the paper (p. 21)](https://arxiv.org/pdf/2611.36706v1#page=21)
 
 MemEye and LoCoMo score 69.7 and 71.9 in transfer, compared with 70.6 and 74.0 with separate training in Table 1. Web and Enterprise histories differ most from everyday conversations. The final policy averages 53.3 across them. The 24.0-point average quoted for the retrieval baselines pools both methods and both settings.
@@ -86,15 +88,21 @@ UniversalRAG alone averages 27.3. The MemLens experiment uses the pinned agent s
 
 ### Changing the manager and changing the reader
 
+[![Gains from training 4B, 9B, and 27B memory managers on two benchmarks](/assets/memrsi/figure-4.webp)](/assets/memrsi/figure-4.webp)
+
 *Figure 4. Grey bars use the environment with an untrained manager. Blue bars use a manager trained for that benchmark. The 4B, 9B, and 27B gains are 23.9, 4.2, and 1.1 on Mem-Gallery and 20.2, 6.0, and 3.8 on MemEye. The Qwen3.5-9B answer agent is fixed.* [View Figure 4 in the paper (p. 11)](https://arxiv.org/pdf/2611.36706v1#page=11)
 
 The writers are Gemma4-4B, Qwen3.5-9B, and Qwen3.8-27B, with approximately four, nine, and twenty-seven billion parameters respectively. Each model receives its own training. The smallest model has the lowest starting scores and the largest observed gains. [Paper Figure 4](https://arxiv.org/pdf/2611.36706v1#page=11)
+
+[![Four answer models score higher with the evolved manager’s memory bank](/assets/memrsi/figure-5.webp)](/assets/memrsi/figure-5.webp)
 
 *Figure 5. The open dot is the Env bank and the filled dot is the bank written by the evolved 9B manager. On Mem-Gallery the gains are 4.2, 4.8, 6.3, and 3.8 points for Qwen 9B, Qwen 27B, GPT-5.6 Luna, and Claude Sonnet 5.* [View Figure 5 in the paper (p. 11)](https://arxiv.org/pdf/2611.36706v1#page=11)
 
 The second experiment shares the same memory bank across four readers. Improvements with all four show that the bank is useful across these readers. The separate GPT and Claude reference rows in Table 1 also let these models write their own memories. [Paper Figure 5](https://arxiv.org/pdf/2611.36706v1#page=11)
 
 ### Isolating the value of source pixels
+
+[![Judge gains from making source images available while keeping memory text and retrieval fixed](/assets/memrsi/figure-11.webp)](/assets/memrsi/figure-11.webp)
 
 *Figure 11. With source pixels available, judge scores rise by 0.7 on Mem-Gallery, 32.6 on MemEye, and 0.2 on LoCoMo. On MemEye, rounded accuracy rises by 33.4 points, token F1 by 22.2, and exact match by 28.1.* [View Figure 11 in the paper (p. 22)](https://arxiv.org/pdf/2611.36706v1#page=22)
 
@@ -103,6 +111,8 @@ Rounded accuracy counts grades at or above 0.5. Token F1 is the harmonic mean of
 ## 4.4. Recursive Policy–Harness Evolution
 
 The third research question (RQ3) starts with $E_0$, the policy trained using State-Conditioned Group Relative Policy Optimization (SC-GRPO). The harness includes the memory environment $H^{\mathrm{mem}}$, signals $H^{\mathrm{sig}}$, and optimization $H^{\mathrm{opt}}$. In recursive self-improvement (RSI), the manager proposes a change, continues training, and retains the policy and harness together if they improve under a fixed formal evaluation.
+
+[![Evolution trajectories and control runs for 9B and 27B memory managers](/assets/memrsi/figure-6.webp)](/assets/memrsi/figure-6.webp)
 
 *Figure 6. Panels (a) and (c) compare 9B and 27B managers under two readers. Panel (b) shows the 9B controls. Panel (d) compares revision sources for the 27B manager. Red dashed lines are matched continuation runs on the initial harness. The flat tail of the 27B run is the retained $E_2$ policy.* [View Figure 6 in the paper (p. 12)](https://arxiv.org/pdf/2611.36706v1#page=12)
 
@@ -115,6 +125,8 @@ Matched continuation starts at $E_0$ and performs the same number of updates on 
 The first control matches the updates on the retained path. The actual search also trains and evaluates rejected candidates. Its total cost therefore answers a different question from the control's retained-path comparison. [Appendix A.4](https://arxiv.org/pdf/2611.36706v1#page=19)
 
 ### The revisions retained by the 9B manager
+
+[![Four accepted revisions improve feedback while two memory-harness searches lose points](/assets/memrsi/figure-7.webp)](/assets/memrsi/figure-7.webp)
 
 *Figure 7. Panel (a) shows parent-relative gains of 0.30, 1.05, 0.24, and 0.82 points. These revisions change the signal or its use. Panel (b) reports drops of 4.58 and 1.00 points after revisions to memory construction and reward-time retrieval.* [View Figure 7 in the paper (p. 13)](https://arxiv.org/pdf/2611.36706v1#page=13)
 
@@ -194,5 +206,5 @@ Two experiments would sharpen these conclusions. Selecting revisions on distinct
 ## Sources and reading scope
 
 - This part covers §§4.3–4.4 and §5, Tables 3 and 5–7, Appendices B.2–B.3, and the relevant parts of Appendix A of [MemRSI v1](https://arxiv.org/abs/2611.36706v1), first public on November 26, 2026 and reviewed on December 3, 2026.
-- The paper figures are linked at their corresponding discussions.
+- Body figures are attributed excerpts from Liu et al., MemRSI v1, sized for display as WebP. Links beside the captions open the corresponding pages in the paper.
 - The training, search, and judge runs were not independently reproduced.
